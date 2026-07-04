@@ -1,103 +1,88 @@
-# Parking Slot Availability Tracking System
+# Smart Parking Slot Availability Tracking System
 
-A Python-based parking slot management system that tracks parking slot occupancy, allocates available slots to incoming vehicles, and updates slot availability when vehicles exit.
+A Python-based Smart Parking Management System that manages vehicle parking, tracks slot availability, maintains parking history, handles waiting vehicles using a queue, and automatically calculates parking charges based on vehicle parking duration.
 
 ---
 
 ## Overview
 
-This project simulates a parking lot management system using a two-dimensional parking layout. Each parking slot is represented as a data structure containing its slot ID, occupancy status, and parked vehicle information.
+This project simulates a smart parking management system using fundamental data structures such as **Arrays, Queues, Stacks, Dictionaries, and Linear Search**. The system efficiently allocates parking slots, manages waiting vehicles when the parking area is full, records parking history, and generates billing information based on parking duration.
 
-The system automatically allocates the first available parking slot using **Linear Search** and updates the parking layout whenever a vehicle enters or exits.
+The project demonstrates the practical application of Data Structures and Algorithms (DSA) in solving real-world parking management problems.
 
 ---
 
 ## Features
 
 - Automatic parking slot allocation
-- Vehicle entry management
-- Vehicle exit management
-- Parking availability tracking
-- Two-dimensional parking layout visualization
-- Linear Search for slot allocation
+- Dynamic parking layout visualization
+- Vehicle search using Linear Search
+- Waiting queue management using Queue
+- Parking history management using Stack
+- Automatic parking fee calculation
+- Entry and exit time tracking
+- Vehicle billing system
+- Console-based interactive menu
 
 ---
 
-## Parking Configuration
+## Data Structures Used
 
-- Parking Rows: **4**
-- Parking Columns: **5**
-- Total Parking Slots: **20**
-
-Each parking slot stores:
-
-- Slot ID
-- Occupancy Status
-- Vehicle Number
+| Data Structure | Purpose |
+|---------------|---------|
+| Array | Parking slot storage |
+| Queue | Waiting vehicles when parking is full |
+| Stack | Parking history |
+| Dictionary | Vehicle information |
+| Linear Search | Vehicle lookup |
 
 ---
 
-## Algorithm
+## System Workflow
 
-### Parking Allocation
-
-1. Search for the first available parking slot.
-2. Mark the slot as occupied.
-3. Store the vehicle number.
-4. Display the allocated slot.
-
-### Vehicle Exit
-
-1. Search for the entered vehicle number.
-2. Mark the slot as free.
-3. Remove the stored vehicle information.
-4. Update the parking layout.
+1. Initialize parking slots.
+2. Park incoming vehicles.
+3. Allocate the first available parking slot.
+4. Add vehicles to the waiting queue if parking is full.
+5. Search vehicles using vehicle number.
+6. Calculate parking charges during exit.
+7. Move waiting vehicles into newly available slots.
+8. Store parking history.
+9. Display the parking layout.
 
 ---
 
-## Workflow
+## Parking Charge Calculation
 
-1. Initialize the parking lot.
-2. Add incoming vehicles.
-3. Allocate the first available slot.
-4. Display the parking layout.
-5. Remove vehicles when they exit.
-6. Update the parking status.
+The parking fee is calculated using:
+
+```
+Parking Cost = Number of Hours × ₹20
+```
+
+Partial hours are rounded up to the next full hour.
+
+Example:
+
+```
+1 hour 10 minutes → ₹40
+2 hours 5 minutes → ₹60
+```
 
 ---
 
-## Sample Output
-
-### Vehicle Entry
+## Sample Menu
 
 ```
-Vehicle TN38AB1234 parked at Slot 1
-Vehicle TN38XY5678 parked at Slot 2
-Vehicle TN38CD9999 parked at Slot 3
-```
+===== PARKING SYSTEM =====
 
-### Parking Layout
-
-```
-[OCC ] [OCC ] [OCC ] [FREE] [FREE]
-[FREE] [FREE] [FREE] [FREE] [FREE]
-[FREE] [FREE] [FREE] [FREE] [FREE]
-[FREE] [FREE] [FREE] [FREE] [FREE]
-```
-
-### Vehicle Exit
-
-```
-Vehicle TN38XY5678 exited from Slot 2
-```
-
-### Updated Parking Layout
-
-```
-[OCC ] [FREE] [OCC ] [FREE] [FREE]
-[FREE] [FREE] [FREE] [FREE] [FREE]
-[FREE] [FREE] [FREE] [FREE] [FREE]
-[FREE] [FREE] [FREE] [FREE] [FREE]
+1. Park Vehicle
+2. Remove Vehicle
+3. Search Vehicle
+4. Display Parking
+5. View History
+6. Pop Last History
+7. Exit
 ```
 
 ---
@@ -105,10 +90,12 @@ Vehicle TN38XY5678 exited from Slot 2
 ## Technologies Used
 
 - Python
-- Lists
+- datetime
+- math
+- Arrays
+- Queue
+- Stack
 - Dictionaries
-- Linear Search
-- Console-based Interface
 
 ---
 
@@ -117,8 +104,8 @@ Vehicle TN38XY5678 exited from Slot 2
 ```text
 parking-slot-availability-tracking-system/
 │
-├── ParkingSlotTrackingSystem.py
-├── Parking_Slot_Tracking_Report.pdf
+├── SmartParkingSystem.py
+├── Smart_Parking_System_Report.pdf
 └── README.md
 ```
 
@@ -127,10 +114,12 @@ parking-slot-availability-tracking-system/
 ## Applications
 
 - Smart Parking Systems
-- Parking Management
-- Vehicle Tracking
-- Educational Data Structures Project
-- Traffic Management Systems
+- Shopping Malls
+- Office Buildings
+- Airports
+- Hospitals
+- University Campuses
+- Traffic Management
 
 ---
 
@@ -138,177 +127,12 @@ parking-slot-availability-tracking-system/
 
 - Graphical User Interface (GUI)
 - Database Integration
-- Online Slot Reservation
-- Vehicle Entry and Exit Logs
-- QR Code-Based Parking
+- QR Code Parking
+- RFID Vehicle Detection
 - IoT Sensor Integration
+- Mobile Application
 - Real-Time Parking Dashboard
-
----
-
-## References
-
-1. Python Documentation
-2. Data Structures and Algorithms
-3. Smart Parking System Research Papers
-
----
-
-## Author
-
-**Revanth S**
-
-B.Tech Artificial Intelligence & Data Science
-
-Amrita Vishwa Vidyapeetham
-
----
-
-⭐ If you found this project useful, consider giving it a star.# Parking Slot Availability Tracking System
-
-A Python-based parking slot management system that tracks parking slot occupancy, allocates available slots to incoming vehicles, and updates slot availability when vehicles exit.
-
----
-
-## Overview
-
-This project simulates a parking lot management system using a two-dimensional parking layout. Each parking slot is represented as a data structure containing its slot ID, occupancy status, and parked vehicle information.
-
-The system automatically allocates the first available parking slot using **Linear Search** and updates the parking layout whenever a vehicle enters or exits.
-
----
-
-## Features
-
-- Automatic parking slot allocation
-- Vehicle entry management
-- Vehicle exit management
-- Parking availability tracking
-- Two-dimensional parking layout visualization
-- Linear Search for slot allocation
-
----
-
-## Parking Configuration
-
-- Parking Rows: **4**
-- Parking Columns: **5**
-- Total Parking Slots: **20**
-
-Each parking slot stores:
-
-- Slot ID
-- Occupancy Status
-- Vehicle Number
-
----
-
-## Algorithm
-
-### Parking Allocation
-
-1. Search for the first available parking slot.
-2. Mark the slot as occupied.
-3. Store the vehicle number.
-4. Display the allocated slot.
-
-### Vehicle Exit
-
-1. Search for the entered vehicle number.
-2. Mark the slot as free.
-3. Remove the stored vehicle information.
-4. Update the parking layout.
-
----
-
-## Workflow
-
-1. Initialize the parking lot.
-2. Add incoming vehicles.
-3. Allocate the first available slot.
-4. Display the parking layout.
-5. Remove vehicles when they exit.
-6. Update the parking status.
-
----
-
-## Sample Output
-
-### Vehicle Entry
-
-```
-Vehicle TN38AB1234 parked at Slot 1
-Vehicle TN38XY5678 parked at Slot 2
-Vehicle TN38CD9999 parked at Slot 3
-```
-
-### Parking Layout
-
-```
-[OCC ] [OCC ] [OCC ] [FREE] [FREE]
-[FREE] [FREE] [FREE] [FREE] [FREE]
-[FREE] [FREE] [FREE] [FREE] [FREE]
-[FREE] [FREE] [FREE] [FREE] [FREE]
-```
-
-### Vehicle Exit
-
-```
-Vehicle TN38XY5678 exited from Slot 2
-```
-
-### Updated Parking Layout
-
-```
-[OCC ] [FREE] [OCC ] [FREE] [FREE]
-[FREE] [FREE] [FREE] [FREE] [FREE]
-[FREE] [FREE] [FREE] [FREE] [FREE]
-[FREE] [FREE] [FREE] [FREE] [FREE]
-```
-
----
-
-## Technologies Used
-
-- Python
-- Lists
-- Dictionaries
-- Linear Search
-- Console-based Interface
-
----
-
-## Repository Structure
-
-```text
-parking-slot-availability-tracking-system/
-│
-├── ParkingSlotTrackingSystem.py
-├── Parking_Slot_Tracking_Report.pdf
-└── README.md
-```
-
----
-
-## Applications
-
-- Smart Parking Systems
-- Parking Management
-- Vehicle Tracking
-- Educational Data Structures Project
-- Traffic Management Systems
-
----
-
-## Future Improvements
-
-- Graphical User Interface (GUI)
-- Database Integration
 - Online Slot Reservation
-- Vehicle Entry and Exit Logs
-- QR Code-Based Parking
-- IoT Sensor Integration
-- Real-Time Parking Dashboard
 
 ---
 
